@@ -11,42 +11,83 @@
     <meta property="og:type" content="website">
 
     <style>
+        /* =========================================================
+           1. PALET WARNA KONTRAS TINGGI & PROFESIONAL
+              (Mode Malam: Deep Cosmic Space | Mode Siang: Executive Sapphire)
+        ========================================================= */
         :root {
-            --canvas: #f1f5f9;
-            --card: rgba(255, 255, 255, 0.85);
-            --card-hover: rgba(255, 255, 255, 0.98);
-            --navy: #090d16;
-            --slate: #475569;
-            --border: rgba(226, 232, 240, 0.9);
-            --accent: #2563eb;
-            --accent-glow: rgba(37, 99, 235, 0.25);
-            --cyan: #06b6d4;
-            --emerald: #10b981;
-            --shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.06);
-            --shadow-lift: 0 16px 40px -4px rgba(37, 99, 235, 0.2);
-            --radius: 20px;
-            --cursor-display: none;
-        }
-
-        [data-theme="dark"] {
-            --canvas: #05070c;
-            --card: rgba(13, 17, 28, 0.75);
-            --card-hover: rgba(17, 24, 39, 0.9);
+            --canvas: #02040a;
+            --canvas-soft: rgba(15, 23, 42, 0.92);
+            --card: rgba(9, 15, 30, 0.87);
+            --card-featured-bg: linear-gradient(135deg, rgba(10, 17, 34, 0.92) 35%, rgba(23, 39, 82, 0.90) 100%);
+            --card-hud-bg: linear-gradient(135deg, rgba(10, 17, 34, 0.92) 0%, rgba(12, 34, 58, 0.90) 100%);
+            --hero-bg: rgba(9, 15, 30, 0.84);
+            --card-solid: #0b1222;
             --navy: #f8fafc;
-            --slate: #94a3b8;
-            --border: rgba(30, 41, 59, 0.8);
-            --accent: #3b82f6;
-            --accent-glow: rgba(59, 130, 246, 0.35);
-            --cyan: #22d3ee;
-            --emerald: #34d399;
-            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
-            --shadow-lift: 0 20px 48px -4px rgba(59, 130, 246, 0.3);
+            --slate: #cbd5e1;
+            --muted: #94a3b8;
+            --border: rgba(56, 189, 248, 0.24);
+            --border-hover: rgba(56, 189, 248, 0.58);
+            --accent: #2563eb;
+            --accent-bright: #60a5fa;
+            --accent-glow: rgba(37, 99, 235, 0.36);
+            --cyan: #38bdf8;
+            --heading-grad: linear-gradient(135deg, #60a5fa 0%, #38bdf8 100%);
+            --emerald: #10b981;
+            --hud-box-bg: rgba(2, 6, 23, 0.55);
+            --role-hl-bg: rgba(37, 99, 235, 0.2);
+            --role-hl-text: #7dd3fc;
+            --shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.72);
+            --shadow-lift: 0 20px 44px -6px rgba(37, 99, 235, 0.34);
+            --radius: 20px;
+            --space-bg: radial-gradient(ellipse at 72% 48%, #071326 0%, #02050d 46%, #000104 100%);
+            --stage-veil: rgba(2, 6, 18, 0.12);
+            --meteor-opacity: 1;
         }
 
-        @media (pointer: fine) { :root { --cursor-display: block; cursor: none; } }
+        /* Mode Terang (Siang Hari — Kontras Tajam & Profesional) */
+        [data-theme="light"] {
+            --canvas: #d8e3f0;
+            --canvas-soft: #f1f5f9;
+            --card: rgba(255, 255, 255, 0.93);
+            --card-featured-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 40%, rgba(235, 244, 255, 0.94) 100%);
+            --card-hud-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(238, 248, 255, 0.94) 100%);
+            --hero-bg: rgba(255, 255, 255, 0.90);
+            --card-solid: #ffffff;
+            --navy: #0f172a;
+            --slate: #334155;
+            --muted: #475569;
+            --border: rgba(15, 23, 42, 0.14);
+            --border-hover: rgba(29, 78, 216, 0.45);
+            --accent: #1d4ed8;
+            --accent-bright: #1e40af;
+            --accent-glow: rgba(29, 78, 216, 0.24);
+            --cyan: #0369a1;
+            --heading-grad: linear-gradient(135deg, #1e40af 0%, #0369a1 100%);
+            --emerald: #059669;
+            --hud-box-bg: rgba(241, 245, 249, 0.95);
+            --role-hl-bg: rgba(29, 78, 216, 0.09);
+            --role-hl-text: #1e40af;
+            --shadow: 0 10px 28px -4px rgba(15, 23, 42, 0.14);
+            --shadow-lift: 0 18px 38px -6px rgba(29, 78, 216, 0.22);
+            --space-bg: radial-gradient(ellipse at 75% 35%, #e8f2fc 0%, #cfdceb 55%, #b8cbe0 100%);
+            --stage-veil: rgba(241, 245, 249, 0.18);
+            --meteor-opacity: 0;
+        }
 
+        /* Reset Universal */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
+
+        /* Kursor Modern Stealth Vector (Khusus Desktop, 0ms Latency, Tanpa Bulat/Merah) */
+        @media (pointer: fine) {
+            body {
+                cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2L20 10.5L12.5 13L9.5 21L3 2Z' fill='%230f172a' stroke='%2338bdf8' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto;
+            }
+            a, button, select, input[type="submit"], input[type="file"], .brand, .feed-item {
+                cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2L20 10.5L12.5 13L9.5 21L3 2Z' fill='%2338bdf8' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer;
+            }
+        }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -55,246 +96,315 @@
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
-            transition: background 0.4s ease, color 0.4s ease;
+            transition: background-color 0.45s ease, color 0.35s ease;
             position: relative;
         }
 
-        /* Latar Belakang Futuristik Cyber Mesh */
-        body::before {
-            content: '';
+        /* =========================================================
+           2. LATAR BELAKANG LUAR ANGKASA & BUMI 3D WEBGL
+        ========================================================= */
+        .space-stage {
             position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            background: 
-                radial-gradient(circle at 15% 20%, var(--accent-glow) 0%, transparent 40%),
-                radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.15) 0%, transparent 40%);
-            z-index: -1;
+            inset: 0;
+            z-index: -2;
+            background: var(--space-bg);
+            overflow: hidden;
             pointer-events: none;
+            transition: background 0.6s ease;
         }
 
-        /* Elemen Geometris 3D di Latar Belakang */
-        .cyber-cube {
-            position: fixed; top: 50%; left: 80%;
-            width: 300px; height: 300px;
-            border: 2px solid var(--cyan);
-            background: linear-gradient(135deg, rgba(6,182,212,0.05), rgba(37,99,235,0.05));
-            backdrop-filter: blur(5px);
-            z-index: -1; pointer-events: none;
-            transform-style: preserve-3d;
-            transition: transform 0.1s linear;
-            opacity: 0.6;
-        }
-        .cyber-cube.left-side {
-            top: 15%; left: -5%;
-            width: 200px; height: 200px;
-            border-color: var(--accent); border-radius: 30%;
+        /* Lapisan Pelembut Tipis agar Latar Belakang Tetap Jelas Tanpa Melawan Teks */
+        .space-stage::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--stage-veil);
+            pointer-events: none;
+            transition: background 0.5s ease;
         }
 
-        /* Custom Cursor */
-        .custom-cursor {
-            display: var(--cursor-display); position: fixed; top: 0; left: 0; width: 20px; height: 20px;
-            border: 2px solid var(--cyan); border-radius: 50%; pointer-events: none; z-index: 99999;
-            transform: translate(-50%, -50%); transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
-            mix-blend-mode: difference;
+        #spaceCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
         }
-        .custom-cursor.hover { width: 44px; height: 44px; background: rgba(34, 211, 238, 0.25); border-color: var(--accent); }
 
-        /* Scroll Progress */
+        /* Nebula Halus & Bintang Jatuh di Mode Malam */
+        .cosmic-nebula {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 82% 20%, rgba(37, 99, 235, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 18% 82%, rgba(14, 165, 233, 0.08) 0%, transparent 45%);
+            opacity: var(--meteor-opacity);
+            transition: opacity 0.6s ease;
+        }
+
+        .shooting-star {
+            position: absolute;
+            top: 16%;
+            left: 88%;
+            width: 140px;
+            height: 1.5px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(125, 211, 252, 0.45), transparent);
+            border-radius: 999px;
+            opacity: 0;
+            transform: rotate(-28deg);
+            filter: drop-shadow(0 0 4px #7dd3fc);
+            animation: meteorFly 11s ease-in-out infinite;
+        }
+        .shooting-star.s2 {
+            top: 38%;
+            left: 95%;
+            width: 105px;
+            animation-delay: 5.5s;
+            animation-duration: 15s;
+        }
+        [data-theme="light"] .shooting-star { display: none; }
+
+        @keyframes meteorFly {
+            0%, 84% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-28deg); }
+            87% { opacity: 0.9; }
+            94% { opacity: 0; transform: translate3d(-460px, 240px, 0) rotate(-28deg); }
+            100% { opacity: 0; transform: translate3d(-460px, 240px, 0) rotate(-28deg); }
+        }
+
+        /* Scroll Progress Bar */
         #scroll-progress {
             position: fixed; top: 0; left: 0; height: 3px;
             background: linear-gradient(90deg, var(--accent), var(--cyan));
             width: 0%; z-index: 100000;
+            will-change: width;
         }
 
-        /* Header Navigasi Glassmorphic */
-        header { position: sticky; top: 16px; z-index: 1000; padding: 0 20px; display: flex; justify-content: center; }
+        /* =========================================================
+           3. NAVIGASI & HEADER
+        ========================================================= */
+        header { position: sticky; top: 14px; z-index: 1000; padding: 0 20px; display: flex; justify-content: center; }
         nav {
             width: 100%; max-width: 1150px;
             background: var(--card);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--border);
             border-radius: 9999px;
             padding: 8px 18px;
             display: flex; align-items: center; justify-content: space-between;
             box-shadow: var(--shadow);
-            transition: 0.3s ease;
+            position: relative;
         }
-        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.92rem; letter-spacing: -0.02em; cursor: pointer; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.92rem; letter-spacing: -0.02em; color: var(--navy); }
         .badge {
-            background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(6,182,212,0.15));
-            color: var(--accent); font-size: 0.7rem; font-weight: 700; padding: 3px 10px;
+            background: var(--role-hl-bg);
+            color: var(--role-hl-text); font-size: 0.7rem; font-weight: 700; padding: 3px 10px;
             border-radius: 9999px; border: 1px solid var(--border);
         }
 
-        .links { display: flex; align-items: center; gap: 18px; }
-        .links a { text-decoration: none; font-size: 0.86rem; font-weight: 600; color: var(--slate); transition: color 0.2s; cursor: pointer; }
-        .links a:hover { color: var(--accent); }
+        .links { display: flex; align-items: center; gap: 20px; }
+        .links a { text-decoration: none; font-size: 0.86rem; font-weight: 600; color: var(--slate); transition: color 0.2s; }
+        .links a:hover { color: var(--accent-bright); }
 
         .btn-nav {
-            background: linear-gradient(135deg, var(--accent), #1d4ed8);
-            color: #fff !important; padding: 8px 18px; border-radius: 9999px; font-weight: 600;
-            font-size: 0.86rem; text-decoration: none; border: none; cursor: pointer; transition: 0.3s;
+            background: linear-gradient(135deg, var(--accent), #1e40af);
+            color: #ffffff !important; padding: 8px 18px; border-radius: 9999px; font-weight: 600;
+            font-size: 0.86rem; text-decoration: none; border: none; transition: transform 0.2s, filter 0.2s;
             box-shadow: 0 4px 14px var(--accent-glow);
+            display: inline-flex; align-items: center;
         }
-        .btn-nav:hover { transform: scale(1.03); filter: brightness(1.1); }
+        .btn-nav:hover { transform: translateY(-1px); filter: brightness(1.12); }
 
         .nav-controls { display: flex; align-items: center; gap: 8px; }
         .btn-icon-switch {
-            background: transparent; border: 1px solid var(--border); border-radius: 50%;
+            background: var(--canvas-soft); border: 1px solid var(--border); border-radius: 50%;
             width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
-            cursor: pointer; color: var(--navy); transition: 0.2s; font-size: 0.75rem; font-weight: 700;
+            color: var(--navy); transition: 0.2s; font-size: 0.75rem; font-weight: 700;
         }
-        .btn-icon-switch:hover { background: var(--border); color: var(--accent); }
+        .btn-icon-switch:hover { border-color: var(--cyan); color: var(--cyan); }
 
-        .nav-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 8px; padding: 6px; cursor: pointer; color: var(--navy); }
-        .nav-toggle svg { width: 20px; height: 20px; }
+        .nav-toggle { display: none; background: transparent; border: 1px solid var(--border); border-radius: 10px; padding: 6px; color: var(--navy); }
+        .nav-toggle svg { width: 20px; height: 20px; display: block; }
 
-        .container { max-width: 1150px; margin: 30px auto 80px; padding: 0 20px; }
+        .container { max-width: 1150px; margin: 28px auto 80px; padding: 0 20px; }
         section { scroll-margin-top: 90px; }
 
-        /* Hero */
-        .hero { display: flex; align-items: center; gap: 40px; margin-bottom: 45px; padding: 10px 5px; }
+        /* =========================================================
+           4. HERO SECTION (Dibungkus Panel Kaca Kontras Tinggi)
+        ========================================================= */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            margin-bottom: 24px;
+            padding: 28px 32px;
+            background: var(--hero-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+        @media (min-width: 641px) {
+            .hero, .card {
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+            }
+        }
+
         .hero-img-box { position: relative; flex-shrink: 0; }
         .avatar {
-            width: 145px; height: 145px; border-radius: 50%; object-fit: cover;
-            border: 3px solid var(--accent); padding: 4px; background: var(--card);
-            box-shadow: 0 0 30px var(--accent-glow); transition: 0.3s;
+            width: 142px; height: 142px; border-radius: 50%; object-fit: cover;
+            border: 3px solid var(--cyan); padding: 4px; background: var(--card-solid);
+            box-shadow: 0 0 28px var(--accent-glow); transition: transform 0.25s ease;
         }
         .avatar:hover { transform: scale(1.03); }
         .btn-edit {
             position: absolute; bottom: 2px; right: 2px; background: var(--accent);
-            color: #fff; border: 2px solid var(--card); width: 34px; height: 34px;
+            color: #fff; border: 2px solid var(--card-solid); width: 34px; height: 34px;
             border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            cursor: pointer; box-shadow: var(--shadow); transition: 0.2s; z-index: 10;
+            box-shadow: var(--shadow); transition: transform 0.2s; z-index: 10;
         }
-        .btn-edit:hover { transform: scale(1.15) rotate(10deg); }
+        .btn-edit:hover { transform: scale(1.12); background: var(--accent-bright); }
 
         .pill {
-            display: inline-flex; align-items: center; gap: 8px; background: var(--card);
-            border: 1px solid var(--border); padding: 5px 14px; border-radius: 9999px;
-            font-size: 0.8rem; font-weight: 600; color: var(--slate); margin-bottom: 14px;
-            box-shadow: var(--shadow);
+            display: inline-flex; align-items: center; gap: 8px; background: var(--canvas-soft);
+            border: 1px solid var(--border); padding: 6px 14px; border-radius: 9999px;
+            font-size: 0.8rem; font-weight: 700; color: var(--navy); margin-bottom: 14px;
         }
-        .dot { width: 8px; height: 8px; background: var(--emerald); border-radius: 50%; position: relative; }
+        .dot { width: 8px; height: 8px; background: var(--emerald); border-radius: 50%; position: relative; flex-shrink: 0; }
         .dot::after {
             content: ''; position: absolute; inset: -4px; border-radius: 50%;
-            border: 2px solid var(--emerald); animation: radar 2s infinite ease-out; opacity: 0;
+            border: 2px solid var(--emerald); animation: radar 2.2s infinite ease-out; opacity: 0;
         }
-        @keyframes radar { 0% { transform: scale(0.4); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
+        @keyframes radar { 0% { transform: scale(0.4); opacity: 1; } 100% { transform: scale(2.1); opacity: 0; } }
 
-        h1 { font-size: 2.3rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.2; margin-bottom: 12px; }
-        h1 span { background: linear-gradient(135deg, var(--accent), var(--cyan)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-        .typewriter-text { border-right: 2px solid var(--cyan); white-space: nowrap; animation: blink 0.8s step-end infinite; }
+        h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.24; margin-bottom: 12px; color: var(--navy); }
+        h1 span {
+            background: var(--heading-grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .typewriter-text { border-right: 2px solid var(--cyan); padding-right: 2px; animation: blink 0.8s step-end infinite; }
         @keyframes blink { 50% { border-color: transparent; } }
-        .hero p { font-size: 1.02rem; color: var(--slate); line-height: 1.6; max-width: 820px; }
+        .hero p { font-size: 0.98rem; color: var(--slate); line-height: 1.68; max-width: 820px; font-weight: 500; }
 
-        /* Bento Grid */
+        /* =========================================================
+           5. BENTO GRID (Kontras Tajam, Tanpa Kebocoran Transparansi)
+        ========================================================= */
         .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
         .card {
-            background: var(--card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--border); border-radius: var(--radius); padding: 26px;
-            box-shadow: var(--shadow); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.3s;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 26px;
+            box-shadow: var(--shadow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
             display: flex; flex-direction: column; position: relative; overflow: hidden;
         }
-        .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lift); border-color: var(--accent); }
+        @media (hover: hover) {
+            .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: var(--border-hover); }
+        }
 
-        /* Card Featured KBRU dengan 3D Tilt */
+        /* Card Featured KBRU */
         .card-featured {
             grid-column: span 8;
-            background: linear-gradient(135deg, var(--card) 40%, rgba(37,99,235,0.08) 100%);
-            transform-style: preserve-3d; perspective: 1000px;
+            background: var(--card-featured-bg);
+            transform-style: preserve-3d;
         }
-        .card-featured-inner { transform: translateZ(25px); }
+        .card-featured-inner { position: relative; z-index: 1; }
         .tag { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); margin-bottom: 8px; display: inline-block; }
-        .card-featured h2 { font-size: 1.55rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.02em; }
-        .card-featured p { color: var(--slate); font-size: 0.92rem; margin-bottom: 22px; max-width: 580px; }
+        .card-featured h2 { font-size: 1.55rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.02em; color: var(--navy); }
+        .card-featured p { color: var(--slate); font-size: 0.93rem; margin-bottom: 22px; max-width: 580px; }
 
         .btn-launch-group { display: flex; gap: 10px; flex-wrap: wrap; }
         .btn-action {
             display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
             border-radius: 12px; font-weight: 700; font-size: 0.88rem; text-decoration: none;
-            cursor: pointer; border: none; transition: 0.25s;
+            border: none; transition: transform 0.2s, filter 0.2s, border-color 0.2s, color 0.2s;
         }
-        .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 14px var(--accent-glow); }
-        .btn-primary:hover { filter: brightness(1.15); transform: translateY(-2px); }
-        .btn-secondary { background: var(--card); color: var(--navy); border: 1px solid var(--border); }
+        .btn-primary { background: var(--accent); color: #ffffff; box-shadow: 0 4px 14px var(--accent-glow); }
+        .btn-primary:hover { filter: brightness(1.14); transform: translateY(-2px); }
+        .btn-secondary { background: var(--canvas-soft); color: var(--navy); border: 1px solid var(--border); }
         .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
 
-        /* Widget Status, WITA & Cuaca Palu */
+        /* HUD Status: WITA & Cuaca Palu */
         .card-hud {
             grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between;
-            background: linear-gradient(135deg, var(--card) 0%, rgba(6,182,212,0.06) 100%);
+            background: var(--card-hud-bg);
         }
-        .hud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
-        .hud-box { background: rgba(0,0,0,0.02); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-        [data-theme="dark"] .hud-box { background: rgba(255,255,255,0.02); }
-        .hud-label { font-size: 0.7rem; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
-        .hud-value { font-size: 1.45rem; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
-        .weather-badge { font-size: 0.75rem; color: var(--cyan); font-weight: 600; margin-top: 2px; }
+        .hud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+        .hud-box { background: var(--hud-box-bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+        .hud-label { font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+        .hud-value { font-size: 1.38rem; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+        .weather-badge { font-size: 0.74rem; color: var(--cyan); font-weight: 700; margin-top: 2px; }
 
         .card-role { grid-column: span 4; }
-        .role-period { font-size: 0.78rem; font-weight: 700; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; display: block; }
-        .card-role h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
-        .card-role p, .card-career .desc, .card-skills p { font-size: 0.88rem; color: var(--slate); line-height: 1.5; }
-        .role-highlight { margin-top: 14px; background: rgba(37,99,235,0.08); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+        .role-period { font-size: 0.78rem; font-weight: 800; color: var(--cyan); text-transform: uppercase; margin-bottom: 8px; display: block; }
+        .card-role h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; color: var(--navy); }
+        .card-role p, .card-career .desc, .card-skills p { font-size: 0.89rem; color: var(--slate); line-height: 1.58; }
+        .role-highlight {
+            margin-top: 14px; background: var(--role-hl-bg); border-left: 3px solid var(--accent);
+            padding: 9px 12px; border-radius: 0 8px 8px 0; font-size: 0.81rem; color: var(--role-hl-text); font-weight: 700;
+        }
 
         .card-career { grid-column: span 8; }
-        .card-career h3, .card-skills h3, .card-contact h3 { font-size: 1.18rem; font-weight: 700; margin-bottom: 16px; }
+        .card-career h3, .card-skills h3, .card-contact h3 { font-size: 1.18rem; font-weight: 800; margin-bottom: 16px; color: var(--navy); }
         .timeline { position: relative; padding-left: 20px; margin-bottom: 16px; border-left: 2px solid var(--border); }
         .timeline:last-child { margin-bottom: 0; }
         .timeline::before { content: ''; position: absolute; left: -5px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
-        .t-title { font-size: 0.92rem; font-weight: 700; }
-        .t-time { font-size: 0.76rem; color: var(--slate); font-weight: 600; margin-bottom: 3px; }
+        .t-title { font-size: 0.93rem; font-weight: 700; color: var(--navy); }
+        .t-time { font-size: 0.77rem; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
 
         .card-skills { grid-column: span 12; }
         .pill-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
         .skill-pill {
-            background: var(--canvas); border: 1px solid var(--border); padding: 6px 14px;
+            background: var(--canvas-soft); border: 1px solid var(--border); padding: 6px 14px;
             border-radius: 9999px; font-size: 0.82rem; font-weight: 600; color: var(--navy);
-            transition: 0.2s; cursor: default;
+            transition: border-color 0.2s, color 0.2s;
         }
-        .skill-pill:hover { border-color: var(--accent); color: var(--accent); background: var(--card); transform: translateY(-2px); }
+        .skill-pill:hover { border-color: var(--cyan); color: var(--cyan); }
 
         /* Database Feed & Live Search */
         .card-feed { grid-column: span 12; }
         .feed-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
-        .feed-search-wrap { display: flex; gap: 8px; flex: 1; max-width: 420px; min-width: 260px; }
+        .feed-search-wrap { display: flex; gap: 8px; flex: 1; max-width: 420px; min-width: 240px; }
         .search-input {
-            width: 100%; padding: 8px 14px; border: 1px solid var(--border); border-radius: 10px;
-            background: var(--canvas); color: var(--navy); font-size: 0.86rem; outline: none; transition: 0.2s;
+            width: 100%; padding: 9px 14px; border: 1px solid var(--border); border-radius: 10px;
+            background: var(--canvas-soft); color: var(--navy); font-size: 0.86rem; outline: none; transition: border-color 0.2s;
         }
-        .search-input:focus { border-color: var(--cyan); box-shadow: 0 0 10px rgba(6,182,212,0.2); }
+        .search-input::placeholder, .form-input::placeholder { color: var(--muted); }
+        .search-input:focus { border-color: var(--cyan); }
         
-        .filter-tabs { display: flex; gap: 6px; background: var(--canvas); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+        .filter-tabs { display: flex; gap: 6px; background: var(--canvas-soft); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
         .filter-btn {
             background: transparent; border: none; padding: 6px 12px; border-radius: 8px;
-            font-size: 0.8rem; font-weight: 600; color: var(--slate); cursor: pointer; transition: 0.2s;
+            font-size: 0.8rem; font-weight: 700; color: var(--slate); transition: 0.2s;
         }
-        .filter-btn.active { background: var(--card); color: var(--accent); box-shadow: var(--shadow); }
+        .filter-btn.active { background: var(--accent); color: #ffffff; }
 
-        .feed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+        .feed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
         .feed-item {
-            display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--border);
-            border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); text-decoration: none;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex; align-items: center; gap: 14px; background: var(--canvas-soft); border: 1px solid var(--border);
+            border-radius: 14px; padding: 12px 14px; text-decoration: none;
+            transition: border-color 0.2s, transform 0.2s;
         }
-        .feed-item:hover { border-color: var(--cyan); transform: translateY(-3px); box-shadow: var(--shadow-lift); }
-        .feed-item.hidden { display: none; }
+        .feed-item:hover { border-color: var(--cyan); transform: translateY(-2px); }
         .feed-media {
             width: 46px; height: 46px; flex-shrink: 0; border-radius: 10px;
-            background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(6,182,212,0.15));
+            background: var(--role-hl-bg);
             display: flex; align-items: center; justify-content: center; overflow: hidden;
         }
         .feed-media img { width: 100%; height: 100%; object-fit: cover; }
         .feed-media svg { color: #f43f5e; width: 22px; height: 22px; }
-        .feed-badge { font-size: 0.65rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+        .feed-badge { font-size: 0.65rem; font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.05em; }
         .feed-desc { font-size: 0.86rem; font-weight: 600; color: var(--navy); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
         /* Skeleton Loading */
-        @keyframes shimmer { 0% { background-position: -800px 0; } 100% { background-position: 800px 0; } }
+        @keyframes shimmer { 0% { background-position: -600px 0; } 100% { background-position: 600px 0; } }
         .skeleton {
-            background: linear-gradient(90deg, var(--border) 25%, var(--canvas) 50%, var(--border) 75%);
-            background-size: 800px 100%; animation: shimmer 1.8s infinite linear; border-radius: 8px; color: transparent !important; pointer-events: none;
+            background: linear-gradient(90deg, var(--border) 25%, var(--canvas-soft) 50%, var(--border) 75%);
+            background-size: 600px 100%; animation: shimmer 1.6s infinite linear; border-radius: 14px; color: transparent !important; pointer-events: none;
         }
 
         /* Formulir Kontak */
@@ -303,92 +413,121 @@
         .social-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
         .social-btn {
             display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px;
-            border: 1px solid var(--border); background: var(--canvas); color: var(--navy); text-decoration: none;
+            border: 1px solid var(--border); background: var(--canvas-soft); color: var(--navy); text-decoration: none;
             font-size: 0.86rem; font-weight: 600; transition: 0.2s;
         }
-        .social-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-        .wa-full { background: var(--accent); color: #fff !important; border-color: var(--accent); }
-        .wa-full:hover { filter: brightness(1.1); }
+        .social-btn:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+        .wa-full { background: var(--accent); color: #ffffff !important; border-color: var(--accent); }
+        .wa-full:hover { filter: brightness(1.12); color: #ffffff !important; }
 
         .form-group { display: flex; flex-direction: column; gap: 12px; }
         .form-input {
             width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px;
-            font-size: 0.9rem; background: var(--canvas); color: var(--navy); font-family: inherit; transition: 0.2s;
+            font-size: 0.9rem; background: var(--canvas-soft); color: var(--navy); font-family: inherit; transition: border-color 0.2s;
         }
-        .form-input:focus { outline: none; border-color: var(--accent); }
+        .form-input:focus { outline: none; border-color: var(--cyan); }
         textarea.form-input { resize: vertical; min-height: 110px; }
-        /* Honeypot field anti-bot (disembunyikan dari manusia) */
         .hp-field { position: absolute; left: -9999px; }
 
-        /* Slide-over Drawer (Project Deep Dive) */
+        /* Slide-over Drawer */
         .drawer-overlay {
-            position: fixed; inset: 0; background: rgba(5,7,12,0.6); backdrop-filter: blur(6px);
-            z-index: 20000; opacity: 0; pointer-events: none; transition: 0.3s ease;
+            position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
+            z-index: 20000; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
         }
         .drawer-overlay.open { opacity: 1; pointer-events: auto; }
         .drawer {
-            position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 520px;
-            background: var(--card); border-left: 1px solid var(--border); z-index: 20001;
-            padding: 36px 30px; overflow-y: auto; transform: translateX(100%);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: -10px 0 30px rgba(0,0,0,0.3);
+            position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 500px;
+            background: var(--card-solid); border-left: 1px solid var(--border); z-index: 20001;
+            padding: 32px 26px; overflow-y: auto; transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: -10px 0 30px rgba(0,0,0,0.45);
         }
         .drawer-overlay.open .drawer { transform: translateX(0); }
-        .drawer-close { background: none; border: 1px solid var(--border); border-radius: 50%; width: 34px; height: 34px; cursor: pointer; color: var(--navy); float: right; font-size: 1.2rem; }
+        .drawer-close { background: none; border: 1px solid var(--border); border-radius: 50%; width: 34px; height: 34px; color: var(--navy); float: right; font-size: 1.2rem; }
 
         /* Modal Upload */
         .modal {
-            position: fixed; inset: 0; background: rgba(5,7,12,0.65); backdrop-filter: blur(6px);
+            position: fixed; inset: 0; background: rgba(2, 6, 23, 0.75);
             display: none; align-items: center; justify-content: center; z-index: 30000; padding: 20px;
         }
         .modal.show { display: flex; }
         .modal-box {
-            background: var(--card); width: 100%; max-width: 440px; padding: 28px; border-radius: 18px;
+            background: var(--card-solid); width: 100%; max-width: 440px; padding: 26px; border-radius: 18px;
             box-shadow: var(--shadow-lift); border: 1px solid var(--border);
         }
-        .modal-box h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
-        .modal-box p { font-size: 0.85rem; color: var(--slate); margin-bottom: 18px; }
+        .modal-box h3 { font-size: 1.18rem; font-weight: 700; margin-bottom: 6px; color: var(--navy); }
+        .modal-box p { font-size: 0.85rem; color: var(--slate); margin-bottom: 16px; }
         .modal-input {
             width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px;
-            font-size: 0.88rem; margin-bottom: 12px; outline: none; background: var(--canvas); color: var(--navy);
+            font-size: 0.88rem; margin-bottom: 12px; outline: none; background: var(--canvas-soft); color: var(--navy);
         }
-        .modal-input:focus { border-color: var(--accent); }
+        .modal-input:focus { border-color: var(--cyan); }
         .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
-        .btn-cancel { background: var(--canvas); color: var(--slate); border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
-        .btn-confirm { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        .btn-cancel { background: var(--canvas-soft); color: var(--slate); border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px; font-weight: 600; }
+        .btn-confirm { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; }
 
         /* Floating Back To Top */
         .btn-to-top {
-            position: fixed; bottom: 26px; right: 26px; background: var(--card); border: 1px solid var(--border);
+            position: fixed; bottom: 22px; right: 22px; background: var(--card-solid); border: 1px solid var(--border);
             color: var(--navy); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center;
-            justify-content: center; box-shadow: var(--shadow-lift); cursor: pointer; z-index: 1000; opacity: 0;
-            visibility: hidden; transition: 0.3s; transform: translateY(15px);
+            justify-content: center; box-shadow: var(--shadow); z-index: 1000; opacity: 0;
+            visibility: hidden; transition: opacity 0.25s, transform 0.25s; transform: translateY(12px);
         }
         .btn-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
         .btn-to-top:hover { border-color: var(--cyan); color: var(--cyan); }
 
-        footer { border-top: 1px solid var(--border); padding: 30px 20px; text-align: center; font-size: 0.85rem; color: var(--slate); background: var(--card); margin-top: 40px; }
+        footer {
+            border-top: 1px solid var(--border); padding: 28px 20px; text-align: center;
+            font-size: 0.84rem; color: var(--slate); background: var(--card); margin-top: 40px;
+        }
 
-        /* Responsif */
+        /* =========================================================
+           6. OPTIMASI RESPONSIF & PERFORMA MOBILE (HP / TABLET)
+        ========================================================= */
         @media (max-width: 900px) {
-            .hero { flex-direction: column; text-align: center; }
+            .hero { flex-direction: column; text-align: center; gap: 22px; padding: 24px 22px; }
             .card-featured, .card-hud, .card-role, .card-career, .card-skills, .card-contact { grid-column: span 12; }
             .card-contact { grid-template-columns: 1fr; gap: 24px; }
-            h1 { font-size: 1.95rem; }
+            h1 { font-size: 1.85rem; }
             .btn-launch-group { justify-content: center; }
         }
+
         @media (max-width: 640px) {
+            nav {
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+                background: rgba(9, 15, 30, 0.95);
+                padding: 8px 14px;
+            }
+            [data-theme="light"] nav { background: rgba(255, 255, 255, 0.96); }
+            .badge { display: none; }
             .nav-toggle { display: block; }
             .links {
-                display: none; position: absolute; top: 110%; left: 0; right: 0; background: var(--card);
-                flex-direction: column; align-items: stretch; padding: 16px; gap: 10px;
-                border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-lift);
+                display: none; position: absolute; top: calc(100% + 10px); left: 0; right: 0;
+                background: var(--card-solid); flex-direction: column; align-items: stretch;
+                padding: 14px; gap: 8px; border: 1px solid var(--border); border-radius: 16px;
+                box-shadow: var(--shadow);
             }
             .links.active { display: flex; }
             .links a { padding: 10px 0; border-bottom: 1px solid var(--border); text-align: center; }
-            .btn-nav { text-align: center; padding: 12px; justify-content: center; }
-            .container { padding: 0 14px; margin-top: 15px; }
+            .links a:last-child { border-bottom: none; }
+            .btn-nav { text-align: center; padding: 11px; justify-content: center; }
+
+            header { padding: 0 12px; top: 10px; }
+            .container { padding: 0 14px; margin: 18px auto 60px; }
+            .hero { padding: 22px 18px; background: rgba(9, 15, 30, 0.91); }
+            [data-theme="light"] .hero { background: rgba(255, 255, 255, 0.94); }
+            .avatar { width: 118px; height: 118px; }
+            h1 { font-size: 1.55rem; min-height: 76px; }
+            .typewriter-text { white-space: normal; }
+            .hero p { font-size: 0.92rem; }
+
+            .card { padding: 20px; border-radius: 16px; background: rgba(9, 15, 30, 0.91); }
+            [data-theme="light"] .card { background: rgba(255, 255, 255, 0.95); }
+
             .feed-header { flex-direction: column; align-items: stretch; }
+            .feed-search-wrap { max-width: 100%; min-width: 0; }
             .filter-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; text-align: center; }
+            .hud-value { font-size: 1.2rem; }
         }
     </style>
 </head>
@@ -396,11 +535,14 @@
 <body>
 
     <div id="scroll-progress"></div>
-    <!-- Objek 3D Latar Belakang -->
-    <div class="cyber-cube" id="cube1"></div>
-    <div class="cyber-cube left-side" id="cube2"></div>
 
-    <div class="custom-cursor" id="customCursor"></div>
+    <!-- Panggung Luar Angkasa & Bumi 3D Realistis WebGL -->
+    <div class="space-stage" aria-hidden="true">
+        <div class="cosmic-nebula"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star s2"></div>
+        <canvas id="spaceCanvas"></canvas>
+    </div>
 
     <header>
         <nav>
@@ -417,12 +559,10 @@
             </div>
 
             <div class="nav-controls">
-                <!-- Bilingual Switcher Button -->
                 <button class="btn-icon-switch" id="langToggle" title="Ganti Bahasa">EN</button>
-                <!-- Theme Mode Button -->
                 <button class="btn-icon-switch" id="themeToggle" title="Ganti Tema">
-                    <svg id="moonIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-                    <svg id="sunIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg id="sunIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg id="moonIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                 </button>
                 <button class="nav-toggle" id="menuToggle" aria-label="Buka Menu">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -442,7 +582,7 @@
             </div>
             <div>
                 <div class="pill"><span class="dot"></span><span data-i18n="hero_pill">Staf Marketing MDP &bull; PT Kalibesar Raya Utama Cabang Palu</span></div>
-                <h1>Welcome to my website — <br><span id="typing-text" class="typewriter-text">Inovasi Digital & Analitis.</span></h1>
+                <h1>Welcome to my website — <br><span id="typing-text" class="typewriter-text">Inovasi Digital & Teknologi.</span></h1>
                 <p data-i18n="hero_desc">Lulusan Ilmu Filsafat yang menempuh jalur profesional melalui Management Development Program (MDP) di PT Kalibesar Raya Utama. Berfokus sebagai konsultan yang independen dan profesional, Inovasi Digital dan Teknologi, Ekonomi dan Investasi, History, serta Musik dan Pelayanan Gereja.</p>
             </div>
         </section>
@@ -450,7 +590,7 @@
         <!-- Bento Grid -->
         <section class="bento-grid" id="experience">
             
-            <!-- Proyek KBRU (3D Tilt & Drawer Detail Trigger) -->
+            <!-- Proyek KBRU (Ringan di HP, 3D Tilt Halus di Desktop) -->
             <article class="card card-featured" id="tiltCard">
                 <div class="card-featured-inner">
                     <span class="tag" data-i18n="proj_tag">Proyek Terpilih &bull; Web Platform Internal</span>
@@ -468,11 +608,11 @@
                 </div>
             </article>
 
-            <!-- Status HUD: Waktu Palu & Cuaca Real-Time (Open-Meteo API) -->
+            <!-- Status HUD: Waktu Palu & Cuaca Real-Time -->
             <article class="card card-hud">
                 <div>
                     <span class="tag">Palu Regional Monitor</span>
-                    <h3 style="font-size: 1.1rem; font-weight: 700;" data-i18n="hud_title">Kondisi Lapangan Terkini</h3>
+                    <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--navy);" data-i18n="hud_title">Kondisi Lapangan Terkini</h3>
                 </div>
                 <div class="hud-grid">
                     <div class="hud-box">
@@ -491,7 +631,7 @@
             <article class="card card-role">
                 <span class="role-period" data-i18n="role_period">Oktober 2024 &mdash; Sekarang</span>
                 <h3 data-i18n="role_title">Staf Marketing (Lulusan MDP)</h3>
-                <p data-i18n="role_desc">PT Kalibesar Raya Utama &mdash; Cabang Palu. Bertanggung jawab atas perluasan relasi korporasi, analisa polis properti & kendaraan, serta mendampingi nasabah sebagai konsultan pialang independen.</p>
+                <p data-i18n="role_desc">PT Kalibesar Raya Utama &mdash; Cabang Palu. Bertanggung jawab atas mitigasi risiko, konsultan asuransi independen, dan menjawab kebutuhan asuransi yang proper.</p>
                 <div class="role-highlight" data-i18n="role_badge">Lulusan Management Development Program (MDP) KBRU</div>
             </article>
 
@@ -520,10 +660,10 @@
                 <div class="pill-group">
                     <span class="skill-pill">Insurance Broking</span>
                     <span class="skill-pill">Risk Mitigation</span>
-                    <span class="skill-pill">Digital Technology Inovasion</span>
-                    <span class="skill-pill">Economic and Invest</span>
+                    <span class="skill-pill">Digital Technology Innovation</span>
+                    <span class="skill-pill">Economic & Investment</span>
                     <span class="skill-pill">Music</span>
-                    <span class="skill-pill">Philosophy and History</span>
+                    <span class="skill-pill">Philosophy & History</span>
                 </div>
             </article>
 
@@ -531,16 +671,16 @@
             <article class="card card-feed" id="feedSection">
                 <div class="feed-header">
                     <div>
-                        <h3 data-i18n="feed_title">Pusat Data Proyek & Catatan Harian</h3>
+                        <h3 style="font-size: 1.18rem; font-weight: 800; color: var(--navy);" data-i18n="feed_title">Pusat Data Proyek & Catatan Harian</h3>
                         <p style="font-size: 0.85rem; color: var(--slate);" data-i18n="feed_sub">Tersinkronisasi otomatis dengan Google Drive Cloud Storage.</p>
                     </div>
                     <div class="feed-search-wrap">
                         <input type="text" id="feedSearch" class="search-input" placeholder="Cari dokumen, sertifikat, atau catatan..." onkeyup="filterSearch()" data-i18n-ph="search_ph">
                     </div>
                     <div class="filter-tabs">
-                        <button class="filter-btn active" onclick="filterCategory('all', this)" data-i18n="tab_all">Semua</button>
-                        <button class="filter-btn" onclick="filterCategory('proyek', this)" data-i18n="tab_proj">Proyek</button>
-                        <button class="filter-btn" onclick="filterCategory('pengalaman', this)" data-i18n="tab_daily">Harian</button>
+                        <button class="filter-btn active" data-cat="all" onclick="filterCategory('all', this)" data-i18n="tab_all">Semua</button>
+                        <button class="filter-btn" data-cat="proyek" onclick="filterCategory('proyek', this)" data-i18n="tab_proj">Proyek</button>
+                        <button class="filter-btn" data-cat="pengalaman" onclick="filterCategory('pengalaman', this)" data-i18n="tab_daily">Harian</button>
                     </div>
                 </div>
 
@@ -551,17 +691,17 @@
                 </div>
             </article>
 
-            <!-- Formulir Kontak Terintegrasi (dengan Anti-Spam Honeypot) -->
+            <!-- Formulir Kontak Terintegrasi -->
             <article class="card card-contact" id="contact">
                 <div class="contact-info">
                     <h3 data-i18n="contact_title">Mari Berkolaborasi!</h3>
                     <p data-i18n="contact_desc">Mencari solusi asuransi yang tepat untuk korporasi Anda, atau ingin mendiskusikan peluang kerja sama? Silakan kirimkan pesan langsung melalui formulir ini.</p>
                     <div class="social-grid">
-                        <a href="https://wa.me/6285757875464" target="_blank" class="social-btn wa-full">
+                        <a href="https://wa.me/6285757875464" target="_blank" rel="noopener noreferrer" class="social-btn wa-full">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
                             WhatsApp: 0857-5787-5464
                         </a>
-                        <a href="https://www.linkedin.com/in/valentino-alexandro-wullur-72791024a" target="_blank" class="social-btn">
+                        <a href="https://www.linkedin.com/in/valentino-alexandro-wullur-72791024a" target="_blank" rel="noopener noreferrer" class="social-btn">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg> 
                             LinkedIn Profile
                         </a>
@@ -569,9 +709,7 @@
                 </div>
                 <div class="contact-form">
                     <form id="contactForm" class="form-group" onsubmit="submitContactForm(event)">
-                        <!-- Honeypot trap anti bot -->
                         <input type="text" id="contactWebsiteTrap" class="hp-field" tabindex="-1" autocomplete="off">
-                        
                         <input type="text" id="contactName" class="form-input" placeholder="Nama Lengkap atau Perusahaan" required data-i18n-ph="ph_name">
                         <input type="email" id="contactEmail" class="form-input" placeholder="Alamat Email Anda" required data-i18n-ph="ph_email">
                         <textarea id="contactMessage" class="form-input" placeholder="Tuliskan pesan, tujuan kolaborasi, atau pertanyaan Anda..." required data-i18n-ph="ph_msg"></textarea>
@@ -587,19 +725,19 @@
         <div class="drawer" onclick="event.stopPropagation()">
             <button class="drawer-close" onclick="toggleDrawer(false)">&times;</button>
             <span class="tag" style="margin-top: 10px;">Architecture Breakdown</span>
-            <h2 style="font-size: 1.5rem; margin: 8px 0 14px;">Website KBRU Palu</h2>
+            <h2 style="font-size: 1.5rem; margin: 8px 0 14px; color: var(--navy);">Website KBRU Palu</h2>
             <p style="color:var(--slate); font-size: 0.9rem; margin-bottom: 20px;">
                 Platform independen yang didesain untuk mempercepat kalkulasi premi asuransi kendaraan dan properti sesuai pedoman tarif Surat Edaran OJK (SEOJK).
             </p>
 
-            <h4 style="font-size: 0.95rem; margin-bottom: 8px;">Spesifikasi Mesin Web:</h4>
+            <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: var(--navy);">Spesifikasi Mesin Web:</h4>
             <ul style="color:var(--slate); font-size: 0.88rem; padding-left: 20px; line-height: 1.8; margin-bottom: 24px;">
                 <li><strong>Dynamic Rate Matrix:</strong> Kalkulasi otomatis kombinasi zona wilayah dan nilai pertanggungan.</li>
                 <li><strong>Vanilla Engine:</strong> 100% Native JavaScript tanpa dependensi eksternal, memastikan performa ultra-ringan.</li>
                 <li><strong>SEOJK Strict Alignment:</strong> Memastikan batas tarif bawah dan atas sesuai regulasi pengawasan.</li>
             </ul>
 
-            <a href="https://valentinoalex19.github.io/web-portofolio-kbru-palu/" target="_blank" class="btn-action btn-primary" style="width: 100%; justify-content: center;">
+            <a href="https://valentinoalex19.github.io/web-portofolio-kbru-palu/" target="_blank" rel="noopener noreferrer" class="btn-action btn-primary" style="width: 100%; justify-content: center;">
                 Buka Platform Asli
             </a>
         </div>
@@ -633,11 +771,403 @@
         <p>&copy; 2026 Valentino Alexandro Wullur, S.Fil. &bull; PT Kalibesar Raya Utama Cabang Palu. Terdaftar & Diawasi oleh Otoritas Jasa Keuangan (OJK).</p>
     </footer>
 
+    <!-- Three.js Ringan (WebGL Bumi Realistis + Bintang Luar Angkasa) -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+
     <script>
-        // =========================================================================
-        // MASUKKAN URL GOOGLE APPS SCRIPT ANDA DI SINI
-        // =========================================================================
         const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbynS4bSMHE22xOYtqq1dulKz7UQ19Wk8Y5MGQby3ZWz8OEC5ryXWqD8mVcurYL9MdGWBw/exec";
+
+        /* --- 0. MESIN 3D LUAR ANGKASA & BUMI FOTOREALISTIS (THREE.JS + NASA TEXTURES) --- */
+        let targetNightMode = 1.0;
+
+        (function initRealisticSpaceEarth() {
+            const canvas = document.getElementById('spaceCanvas');
+            if (!canvas || typeof THREE === 'undefined') return;
+
+            let renderer;
+            try {
+                renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+            } catch (e) {
+                return;
+            }
+
+            const isMobile = window.innerWidth <= 640;
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.6));
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 200);
+            camera.position.set(0, 0, 4.2);
+
+            function createFallbackTexture(type) {
+                const c = document.createElement('canvas');
+                c.width = 512; c.height = 256;
+                const ctx = c.getContext('2d');
+                if (type === 'day') {
+                    const g = ctx.createLinearGradient(0, 0, 0, 256);
+                    g.addColorStop(0, '#07447d'); g.addColorStop(0.5, '#0b66a8'); g.addColorStop(1, '#073b6e');
+                    ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 256);
+                    ctx.fillStyle = '#3f8f45';
+                    [[95,80,55,35],[155,165,30,45],[270,70,40,28],[280,145,42,48],[375,88,75,40],[435,180,34,24]].forEach(([x,y,rx,ry]) => {
+                        ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0.2, 0, Math.PI * 2); ctx.fill();
+                    });
+                } else if (type === 'night') {
+                    ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, 512, 256);
+                    ctx.fillStyle = '#fbbf24';
+                    for (let i = 0; i < 240; i++) {
+                        ctx.globalAlpha = 0.2 + Math.random() * 0.7;
+                        ctx.beginPath();
+                        ctx.arc(Math.random() * 512, 35 + Math.random() * 186, 0.8 + Math.random() * 1.4, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                } else if (type === 'clouds') {
+                    ctx.clearRect(0, 0, 512, 256);
+                    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+                    for (let i = 0; i < 38; i++) {
+                        ctx.beginPath();
+                        ctx.ellipse(Math.random() * 512, 25 + Math.random() * 206, 22 + Math.random() * 48, 5 + Math.random() * 11, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                } else {
+                    ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, 512, 256);
+                }
+                const tex = new THREE.CanvasTexture(c);
+                tex.wrapS = THREE.RepeatWrapping;
+                tex.wrapT = THREE.ClampToEdgeWrapping;
+                return tex;
+            }
+
+            function createSunFlareTexture() {
+                const c = document.createElement('canvas');
+                c.width = 512; c.height = 512;
+                const ctx = c.getContext('2d');
+                const cx = 256, cy = 256;
+
+                const outer = ctx.createRadialGradient(cx, cy, 4, cx, cy, 240);
+                outer.addColorStop(0, 'rgba(255, 255, 255, 1)');
+                outer.addColorStop(0.08, 'rgba(224, 244, 255, 0.96)');
+                outer.addColorStop(0.2, 'rgba(125, 211, 252, 0.45)');
+                outer.addColorStop(0.45, 'rgba(56, 189, 248, 0.12)');
+                outer.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = outer;
+                ctx.fillRect(0, 0, 512, 512);
+
+                const streak = ctx.createLinearGradient(0, cy, 512, cy);
+                streak.addColorStop(0, 'rgba(125, 211, 252, 0)');
+                streak.addColorStop(0.28, 'rgba(186, 230, 253, 0.45)');
+                streak.addColorStop(0.5, 'rgba(255, 255, 255, 0.98)');
+                streak.addColorStop(0.72, 'rgba(186, 230, 253, 0.45)');
+                streak.addColorStop(1, 'rgba(125, 211, 252, 0)');
+                ctx.fillStyle = streak;
+                ctx.fillRect(0, cy - 5, 512, 10);
+
+                ctx.fillStyle = streak;
+                ctx.fillRect(24, cy - 1.5, 464, 3);
+
+                return new THREE.CanvasTexture(c);
+            }
+
+            const earthGroup = new THREE.Group();
+            scene.add(earthGroup);
+
+            const sunNightDir = new THREE.Vector3(0.95, 0.08, -0.28).normalize();
+            const sunDayDir   = new THREE.Vector3(0.42, 0.25, 0.87).normalize();
+            const currentSunDir = sunNightDir.clone();
+
+            const uniforms = {
+                uDayMap:      { value: createFallbackTexture('day') },
+                uNightMap:    { value: createFallbackTexture('night') },
+                uCloudsMap:   { value: createFallbackTexture('clouds') },
+                uBumpMap:     { value: createFallbackTexture('bump') },
+                uSunDir:      { value: currentSunDir },
+                uCloudOffset: { value: 0.0 },
+                uNightMix:    { value: 1.0 }
+            };
+
+            const texLoader = new THREE.TextureLoader();
+            texLoader.setCrossOrigin('anonymous');
+
+            function loadRealTex(url, uniformKey) {
+                texLoader.load(url, (tex) => {
+                    tex.wrapS = THREE.RepeatWrapping;
+                    tex.wrapT = THREE.ClampToEdgeWrapping;
+                    tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+                    uniforms[uniformKey].value = tex;
+                });
+            }
+            loadRealTex('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg', 'uDayMap');
+            loadRealTex('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg', 'uNightMap');
+            loadRealTex('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png', 'uBumpMap');
+            loadRealTex('https://cdn.jsdelivr.net/gh/mrdoob/three.js@r128/examples/textures/planets/earth_clouds_1024.png', 'uCloudsMap');
+
+            const earthGeo = new THREE.SphereGeometry(1.0, isMobile ? 48 : 72, isMobile ? 48 : 72);
+            const earthMat = new THREE.ShaderMaterial({
+                uniforms: uniforms,
+                vertexShader: `
+                    varying vec2 vUv;
+                    varying vec3 vNormalWorld;
+                    varying vec3 vPositionWorld;
+                    void main() {
+                        vUv = uv;
+                        vec4 worldPos = modelMatrix * vec4(position, 1.0);
+                        vPositionWorld = worldPos.xyz;
+                        vNormalWorld = normalize(mat3(modelMatrix) * normal);
+                        gl_Position = projectionMatrix * viewMatrix * worldPos;
+                    }
+                `,
+                fragmentShader: `
+                    uniform sampler2D uDayMap;
+                    uniform sampler2D uNightMap;
+                    uniform sampler2D uCloudsMap;
+                    uniform sampler2D uBumpMap;
+                    uniform vec3 uSunDir;
+                    uniform float uCloudOffset;
+                    uniform float uNightMix;
+
+                    varying vec2 vUv;
+                    varying vec3 vNormalWorld;
+                    varying vec3 vPositionWorld;
+
+                    void main() {
+                        vec3 N = normalize(vNormalWorld);
+                        vec3 L = normalize(uSunDir);
+                        vec3 V = normalize(cameraPosition - vPositionWorld);
+
+                        float hC = texture2D(uBumpMap, vUv).r;
+                        float hR = texture2D(uBumpMap, vUv + vec2(0.0014, 0.0)).r;
+                        float hU = texture2D(uBumpMap, vUv + vec2(0.0, 0.0014)).r;
+                        vec3 Nb = normalize(N + vec3(hC - hR, hC - hU, 0.0) * 0.42);
+
+                        float rawNdotL = dot(N, L);
+                        float NdotL = dot(Nb, L);
+
+                        float dayFactor = smoothstep(-0.14, 0.24, rawNdotL);
+                        float diffuse = max(NdotL, 0.0);
+
+                        vec3 dayTex = texture2D(uDayMap, vUv).rgb;
+                        vec3 nightTex = texture2D(uNightMap, vUv).rgb;
+
+                        vec2 cloudUv = vec2(fract(vUv.x + uCloudOffset), vUv.y);
+                        vec4 cloudSample = texture2D(uCloudsMap, cloudUv);
+                        float cloudVal = cloudSample.r * cloudSample.a;
+
+                        float oceanMask = smoothstep(0.01, 0.14, dayTex.b - dayTex.r);
+                        vec3 H = normalize(L + V);
+                        float spec = pow(max(dot(N, H), 0.0), 38.0) * oceanMask * (1.0 - cloudVal * 0.85) * dayFactor;
+
+                        vec3 dayEnhanced = pow(dayTex, vec3(0.95)) * (1.18 * diffuse + 0.14 * (1.0 - uNightMix));
+                        dayEnhanced = mix(dayEnhanced, vec3(0.96, 0.98, 1.0) * (diffuse * 1.15 + 0.16), cloudVal * 0.78);
+                        dayEnhanced += vec3(0.8, 0.9, 1.0) * spec * 0.55;
+
+                        vec3 cityLights = pow(nightTex, vec3(1.08)) * vec3(1.85, 1.28, 0.68) * 2.15;
+                        cityLights *= (1.0 - cloudVal * 0.5);
+                        vec3 nightSide = dayTex * 0.02 + cityLights * (0.25 + 0.75 * uNightMix);
+
+                        vec3 finalColor = mix(nightSide, dayEnhanced, dayFactor);
+
+                        float twilight = exp(-pow((rawNdotL + 0.02) * 8.0, 2.0));
+                        finalColor += vec3(0.45, 0.22, 0.09) * twilight * 0.28 * uNightMix;
+
+                        float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);
+                        float sunSideRim = smoothstep(-0.28, 0.55, rawNdotL);
+                        vec3 atmoTint = mix(vec3(0.18, 0.48, 0.98), vec3(0.55, 0.82, 1.0), sunSideRim);
+                        finalColor += atmoTint * fresnel * (0.22 + 1.18 * sunSideRim);
+
+                        gl_FragColor = vec4(finalColor, 1.0);
+                    }
+                `
+            });
+
+            const earthMesh = new THREE.Mesh(earthGeo, earthMat);
+            earthMesh.rotation.y = 2.65;
+            earthMesh.rotation.z = -0.26;
+            earthGroup.add(earthMesh);
+
+            const atmoGeo = new THREE.SphereGeometry(1.075, isMobile ? 40 : 64, isMobile ? 40 : 64);
+            const atmoMat = new THREE.ShaderMaterial({
+                uniforms: {
+                    uSunDir: uniforms.uSunDir,
+                    uNightMix: uniforms.uNightMix
+                },
+                vertexShader: `
+                    varying vec3 vNormalWorld;
+                    varying vec3 vPositionWorld;
+                    void main() {
+                        vec4 worldPos = modelMatrix * vec4(position, 1.0);
+                        vPositionWorld = worldPos.xyz;
+                        vNormalWorld = normalize(mat3(modelMatrix) * normal);
+                        gl_Position = projectionMatrix * viewMatrix * worldPos;
+                    }
+                `,
+                fragmentShader: `
+                    uniform vec3 uSunDir;
+                    uniform float uNightMix;
+                    varying vec3 vNormalWorld;
+                    varying vec3 vPositionWorld;
+                    void main() {
+                        vec3 N = normalize(vNormalWorld);
+                        vec3 V = normalize(cameraPosition - vPositionWorld);
+                        vec3 L = normalize(uSunDir);
+                        float edge = smoothstep(0.0, 0.37, -dot(N, V));
+                        float glow = pow(edge, 2.35);
+                        float sunLit = smoothstep(-0.22, 0.62, dot(N, L));
+                        vec3 col = mix(vec3(0.15, 0.45, 0.95), vec3(0.58, 0.85, 1.0), sunLit);
+                        float alpha = glow * (0.25 + 0.85 * sunLit) * (0.65 + 0.35 * uNightMix);
+                        gl_FragColor = vec4(col, alpha);
+                    }
+                `,
+                side: THREE.BackSide,
+                blending: THREE.AdditiveBlending,
+                transparent: true,
+                depthWrite: false
+            });
+            earthGroup.add(new THREE.Mesh(atmoGeo, atmoMat));
+
+            const flareMat = new THREE.SpriteMaterial({
+                map: createSunFlareTexture(),
+                blending: THREE.AdditiveBlending,
+                transparent: true,
+                depthWrite: false,
+                opacity: 0.95
+            });
+            const sunFlare = new THREE.Sprite(flareMat);
+            sunFlare.position.set(1.01, -0.02, -0.06);
+            sunFlare.scale.set(1.55, 0.95, 1);
+            earthGroup.add(sunFlare);
+
+            const starCount = isMobile ? 650 : 1450;
+            const starPos = new Float32Array(starCount * 3);
+            const starSize = new Float32Array(starCount);
+            const starPhase = new Float32Array(starCount);
+            const starColor = new Float32Array(starCount * 3);
+
+            const palette = [
+                new THREE.Color('#ffffff'),
+                new THREE.Color('#dbeafe'),
+                new THREE.Color('#93c5fd'),
+                new THREE.Color('#fef3c7')
+            ];
+
+            for (let i = 0; i < starCount; i++) {
+                const r = 18 + Math.random() * 50;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                starPos[i * 3]     = r * Math.sin(phi) * Math.cos(theta);
+                starPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+                starPos[i * 3 + 2] = r * Math.cos(phi);
+                starSize[i] = (0.7 + Math.pow(Math.random(), 2.2) * 2.6) * (isMobile ? 1.15 : 1.35);
+                starPhase[i] = Math.random() * 6.2831;
+                const c = palette[Math.floor(Math.random() * palette.length)];
+                starColor[i * 3] = c.r; starColor[i * 3 + 1] = c.g; starColor[i * 3 + 2] = c.b;
+            }
+
+            const starGeo = new THREE.BufferGeometry();
+            starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+            starGeo.setAttribute('aSize', new THREE.BufferAttribute(starSize, 1));
+            starGeo.setAttribute('aPhase', new THREE.BufferAttribute(starPhase, 1));
+            starGeo.setAttribute('color', new THREE.BufferAttribute(starColor, 3));
+
+            const starUniforms = {
+                uTime: { value: 0.0 },
+                uOpacity: { value: 1.0 }
+            };
+
+            const starMat = new THREE.ShaderMaterial({
+                uniforms: starUniforms,
+                vertexColors: true,
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending,
+                vertexShader: `
+                    attribute float aSize;
+                    attribute float aPhase;
+                    uniform float uTime;
+                    varying vec3 vColor;
+                    varying float vTwinkle;
+                    void main() {
+                        vColor = color;
+                        vTwinkle = 0.58 + 0.42 * sin(uTime * 1.4 + aPhase);
+                        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+                        gl_PointSize = aSize * (28.0 / -mvPosition.z);
+                        gl_Position = projectionMatrix * mvPosition;
+                    }
+                `,
+                fragmentShader: `
+                    uniform float uOpacity;
+                    varying vec3 vColor;
+                    varying float vTwinkle;
+                    void main() {
+                        float d = length(gl_PointCoord - vec2(0.5));
+                        if (d > 0.5) discard;
+                        float strength = pow(1.0 - d * 2.0, 2.2);
+                        gl_FragColor = vec4(vColor, strength * vTwinkle * uOpacity);
+                    }
+                `
+            });
+
+            const starField = new THREE.Points(starGeo, starMat);
+            scene.add(starField);
+
+            function updateSceneLayout() {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+
+                if (w <= 640) {
+                    earthGroup.scale.setScalar(1.38);
+                    earthGroup.position.set(-0.55, 0.35, -0.4);
+                } else if (w <= 1024) {
+                    earthGroup.scale.setScalar(1.65);
+                    earthGroup.position.set(-0.75, -0.05, -0.2);
+                } else {
+                    earthGroup.scale.setScalar(1.98);
+                    earthGroup.position.set(-0.88, -0.06, 0.0);
+                }
+            }
+            updateSceneLayout();
+            window.addEventListener('resize', updateSceneLayout, { passive: true });
+
+            let mouseX = 0, mouseY = 0;
+            if (window.matchMedia('(pointer: fine)').matches) {
+                window.addEventListener('mousemove', (e) => {
+                    mouseX = (e.clientX / window.innerWidth - 0.5) * 0.16;
+                    mouseY = (e.clientY / window.innerHeight - 0.5) * 0.1;
+                }, { passive: true });
+            }
+
+            let lastTime = performance.now();
+            function animate(now) {
+                requestAnimationFrame(animate);
+                if (document.hidden) { lastTime = now; return; }
+
+                const dt = Math.min((now - lastTime) * 0.001, 0.05);
+                lastTime = now;
+
+                uniforms.uNightMix.value += (targetNightMode - uniforms.uNightMix.value) * Math.min(1, dt * 3.2);
+                const targetSun = targetNightMode > 0.5 ? sunNightDir : sunDayDir;
+                currentSunDir.lerp(targetSun, Math.min(1, dt * 2.8)).normalize();
+
+                const scrollBoost = (window.scrollY || 0) * 0.00035;
+                earthMesh.rotation.y += dt * 0.045;
+                earthGroup.rotation.y = scrollBoost;
+                earthMesh.rotation.x += (mouseY * 0.6 - earthMesh.rotation.x) * Math.min(1, dt * 2.5);
+                uniforms.uCloudOffset.value = (uniforms.uCloudOffset.value + dt * 0.0065) % 1.0;
+
+                flareMat.opacity = uniforms.uNightMix.value * (0.86 + 0.1 * Math.sin(now * 0.002));
+                sunFlare.visible = flareMat.opacity > 0.02;
+
+                starUniforms.uTime.value = now * 0.001;
+                starUniforms.uOpacity.value = uniforms.uNightMix.value;
+                starField.visible = uniforms.uNightMix.value > 0.02;
+                starField.rotation.y += dt * 0.006;
+                starField.rotation.x = mouseY * 0.25;
+
+                renderer.render(scene, camera);
+            }
+            requestAnimationFrame(animate);
+        })();
 
         /* --- 1. SISTEM BILINGUAL (ID / EN) --- */
         const i18n = {
@@ -669,14 +1199,14 @@
             en: {
                 nav_about: "About", nav_exp: "Portfolio", nav_db: "Database", nav_contact: "Contact Me",
                 hero_pill: "MDP Marketing Staff • PT Kalibesar Raya Utama Palu Branch",
-                hero_desc: "A Philosophy graduate who pursued a professional career through the Management Development Program (MDP) at PT Kalibesar Raya Utama. Focused on providing independent and professional consultancy, digital innovation and technology, Finance and Invest, History, as well as music and church ministr.",
+                hero_desc: "A Philosophy graduate who pursued a professional career through the Management Development Program (MDP) at PT Kalibesar Raya Utama. Focused on providing independent and professional consultancy, digital innovation and technology, Finance and Investment, History, as well as music and church ministry.",
                 proj_tag: "Featured Project • Internal Web Platform",
                 proj_title: "KBRU Palu Branch Website",
-                proj_desc: "An interactive, structured, and informative web application designed to simplify the process of addressing clients insurance needs and providing appropriate insurance solutions through the Palu Branch Office.",
+                proj_desc: "An interactive, structured, and informative web application designed to simplify the process of addressing clients' insurance needs and providing appropriate insurance solutions through the Palu Branch Office.",
                 btn_launch: "Launch Platform", btn_deepdive: "Architecture Breakdown",
                 hud_title: "Regional Live Telemetry",
                 role_period: "October 2024 — Present", role_title: "Marketing Staff (MDP Graduate)",
-                role_desc: "PT Kalibesar Raya Utama — Palu Branch. Responsible for risk mitigation, providing independent insurance consultancy, and delivering appropriate insurance solutions tailored to clients needs.",
+                role_desc: "PT Kalibesar Raya Utama — Palu Branch. Responsible for risk mitigation, providing independent insurance consultancy, and delivering appropriate insurance solutions tailored to clients' needs.",
                 role_badge: "Management Development Program (MDP) Graduate",
                 career_title: "Professional Career Timeline",
                 career_desc1: "Managing client relations, structuring Insurance quotes, policy audits, and developing web-based rate calculators.",
@@ -715,73 +1245,53 @@
             updateLanguage(currentLang === 'id' ? 'en' : 'id');
         });
 
-        /* --- 2. DARK MODE --- */
+        /* --- 2. THEME TOGGLE (Default Mode Malam Luar Angkasa) --- */
         const themeToggle = document.getElementById('themeToggle');
         const moonIcon = document.getElementById('moonIcon');
         const sunIcon = document.getElementById('sunIcon');
-        
-        if (localStorage.getItem('theme') === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            moonIcon.style.display = 'none'; sunIcon.style.display = 'block';
-        }
-        themeToggle.addEventListener('click', () => {
-            if (document.documentElement.getAttribute('data-theme') === 'dark') {
-                document.documentElement.removeAttribute('data-theme');
-                localStorage.setItem('theme', 'light');
-                moonIcon.style.display = 'block'; sunIcon.style.display = 'none';
+
+        function applyTheme(mode) {
+            if (mode === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+                targetNightMode = 0.0;
             } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-                moonIcon.style.display = 'none'; sunIcon.style.display = 'block';
+                document.documentElement.removeAttribute('data-theme');
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+                targetNightMode = 1.0;
             }
+            localStorage.setItem('theme_v2', mode);
+        }
+
+        applyTheme(localStorage.getItem('theme_v2') || 'dark');
+
+        themeToggle.addEventListener('click', () => {
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            applyTheme(isLight ? 'dark' : 'light');
         });
 
-        /* --- 3. CUSTOM CURSOR & SCROLL PROGRESS --- */
-        const cursor = document.getElementById('customCursor');
-        document.addEventListener('mousemove', (e) => {
-            cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px';
-        });
-        document.querySelectorAll('a, button, input, select, textarea, .card').forEach(el => {
-            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-        });
+        /* --- 3. SCROLL PROGRESS RINGAN (Passive + rAF, Nol Lag) --- */
+        const scrollProgress = document.getElementById('scroll-progress');
+        const btnToTop = document.getElementById('btnToTop');
+        let scrollTicking = false;
 
         window.addEventListener('scroll', () => {
-            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            document.getElementById('scroll-progress').style.width = ((winScroll / height) * 100) + "%";
-            
-            const btnToTop = document.getElementById('btnToTop');
-            if (winScroll > 350) btnToTop.classList.add('show');
-            else btnToTop.classList.remove('show');
-
-            // --- SCROLL-DRIVEN 3D ANIMATION ---
-            const scrolled = window.pageYOffset;
-            
-            // 1. Memutar Objek Latar Belakang Geometris
-            const cube1 = document.getElementById('cube1');
-            const cube2 = document.getElementById('cube2');
-            if (cube1) cube1.style.transform = `translateY(${-scrolled * 0.15}px) perspective(800px) rotateX(${scrolled * 0.1}deg) rotateY(${scrolled * 0.15}deg)`;
-            if (cube2) cube2.style.transform = `translateY(${-scrolled * 0.08}px) perspective(600px) rotateX(${scrolled * 0.15}deg) rotateZ(${scrolled * 0.05}deg)`;
-
-            // 2. Efek Tekuk (Pitch) 3D pada Kartu Bento Saat Di-scroll
-            document.querySelectorAll('.card:not(.card-featured)').forEach(card => {
-                const rect = card.getBoundingClientRect();
-                const cardCenter = rect.top + (rect.height / 2);
-                const viewCenter = window.innerHeight / 2;
-                
-                // Menghitung jarak kartu dari tengah layar
-                const distance = cardCenter - viewCenter;
-                
-                // Memiringkan kartu maksimal 8 derajat secara dinamis
-                let rotateX = (distance / viewCenter) * -8; 
-                
-                // Eksekusi hanya jika elemen berada di dalam jangkauan layar
-                if (rect.top < window.innerHeight && rect.bottom > 0) {
-                    card.style.transform = `perspective(1200px) rotateX(${rotateX}deg)`;
-                }
-            });
-        });
+            if (!scrollTicking) {
+                window.requestAnimationFrame(() => {
+                    const winScroll = window.scrollY || document.documentElement.scrollTop;
+                    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    if (height > 0) {
+                        scrollProgress.style.width = ((winScroll / height) * 100) + "%";
+                    }
+                    if (winScroll > 350) btnToTop.classList.add('show');
+                    else btnToTop.classList.remove('show');
+                    scrollTicking = false;
+                });
+                scrollTicking = true;
+            }
+        }, { passive: true });
 
         /* --- 4. HUD: WITA TIME & LIVE WEATHER PALU --- */
         function updateTime() {
@@ -792,7 +1302,6 @@
         }
         setInterval(updateTime, 1000); updateTime();
 
-        // Open-Meteo API (100% Gratis Tanpa API Key untuk Palu: Lat -0.9003, Lon 119.8780)
         function fetchPaluWeather() {
             fetch('https://api.open-meteo.com/v1/forecast?latitude=-0.9003&longitude=119.8780&current=temperature_2m,weather_code')
             .then(res => res.json())
@@ -801,82 +1310,77 @@
                     document.getElementById('localTemp').innerText = Math.round(data.current.temperature_2m) + "°C";
                     const code = data.current.weather_code;
                     let desc = "Cerah Berawan";
-                    if(code === 0) desc = "Langit Cerah";
-                    else if(code >= 1 && code <= 3) desc = "Sebagian Berawan";
-                    else if(code >= 51 && code <= 65) desc = "Hujan Ringan";
-                    else if(code >= 80) desc = "Hujan Tropis";
+                    if (code === 0) desc = "Langit Cerah";
+                    else if (code >= 1 && code <= 3) desc = "Sebagian Berawan";
+                    else if (code >= 51 && code <= 65) desc = "Hujan Ringan";
+                    else if (code >= 80) desc = "Hujan Tropis";
                     document.getElementById('weatherDesc').innerText = desc;
                 }
             })
             .catch(() => {
-                document.getElementById('localTemp').innerText = "31°C";
+                document.getElementById('localTemp').innerText = "30°C";
                 document.getElementById('weatherDesc').innerText = "Tropis Lembap";
             });
         }
         fetchPaluWeather();
 
-        /* --- 5. 3D TILT EFFECT --- */
-        const tiltCard = document.getElementById('tiltCard');
-        tiltCard.addEventListener('mousemove', (e) => {
-            const rect = tiltCard.getBoundingClientRect();
-            const x = e.clientX - rect.left; const y = e.clientY - rect.top;
-            const rotateX = ((y - (rect.height / 2)) / (rect.height / 2)) * -4;
-            const rotateY = ((x - (rect.width / 2)) / (rect.width / 2)) * 4;
-            tiltCard.style.transform = `translateY(-5px) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        });
-        tiltCard.addEventListener('mouseleave', () => {
-            tiltCard.style.transform = `translateY(0) perspective(1000px) rotateX(0deg) rotateY(0deg)`;
-        });
+        /* --- 5. 3D TILT HALUS (Hanya Aktif di Laptop/Desktop, Mati di HP) --- */
+        if (window.matchMedia('(pointer: fine)').matches) {
+            const tiltCard = document.getElementById('tiltCard');
+            tiltCard.addEventListener('mousemove', (e) => {
+                const rect = tiltCard.getBoundingClientRect();
+                const rotateX = (((e.clientY - rect.top) - (rect.height / 2)) / (rect.height / 2)) * -3;
+                const rotateY = (((e.clientX - rect.left) - (rect.width / 2)) / (rect.width / 2)) * 3;
+                tiltCard.style.transform = `translateY(-4px) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            tiltCard.addEventListener('mouseleave', () => {
+                tiltCard.style.transform = '';
+            });
+        }
 
-        /* --- 5.5. ANIMASI TEKS MESIN KETIK (BILINGUAL) --- */
+        /* --- 6. ANIMASI TEKS MESIN KETIK (BILINGUAL) --- */
         const typingText = document.getElementById('typing-text');
-        let phrases = [];
-        let phraseIndex = 0; 
-        let isDeleting = true; 
-        let letterIndex = 27; // Dimulai dari panjang teks awal di HTML
+        let phraseIndex = 0;
+        let isDeleting = true;
+        let letterIndex = typingText.innerText.length;
 
         function typeLoop() {
-            // Deteksi bahasa saat ini
-            if (currentLang === 'en') {
-                phrases = ["Digital Innovation & Analytics.", "Independent Insurance Broker.", "Web Architecture Design.","Finance and Invest","Philosophy,Music, and History"];
-            } else {
-                phrases = ["Inovasi Digital & Teknologi.", "Konsultan Pialang Independen dan Profesional.", "Web Architecture Design.", "Ekonomi dan Investasi", "Filsafat, Musik, dan Sejarah"];
-            }
+            const phrases = currentLang === 'en'
+                ? ["Digital Innovation & Analytics.", "Independent Insurance Broker.", "Web Architecture Design.", "Finance and Investment.", "Philosophy, Music, and History."]
+                : ["Inovasi Digital & Teknologi.", "Konsultan Pialang Independen.", "Web Architecture Design.", "Ekonomi dan Investasi.", "Filsafat, Musik, dan Sejarah."];
 
-            const currentPhrase = phrases[phraseIndex];
+            const currentPhrase = phrases[phraseIndex % phrases.length];
             if (letterIndex > currentPhrase.length) letterIndex = currentPhrase.length;
-            
-            if (isDeleting) { 
-                typingText.innerText = currentPhrase.substring(0, letterIndex - 1); 
-                letterIndex--; 
-            } else { 
-                typingText.innerText = currentPhrase.substring(0, letterIndex + 1); 
-                letterIndex++; 
+
+            if (isDeleting) {
+                typingText.innerText = currentPhrase.substring(0, letterIndex - 1);
+                letterIndex--;
+            } else {
+                typingText.innerText = currentPhrase.substring(0, letterIndex + 1);
+                letterIndex++;
             }
 
-            let typingSpeed = isDeleting ? 40 : 80;
+            let typingSpeed = isDeleting ? 38 : 75;
 
-            if (!isDeleting && letterIndex === currentPhrase.length) { 
-                typingSpeed = 2500; 
-                isDeleting = true; 
-            } else if (isDeleting && letterIndex === 0) { 
-                isDeleting = false; 
-                phraseIndex = (phraseIndex + 1) % phrases.length; 
-                typingSpeed = 500; 
+            if (!isDeleting && letterIndex === currentPhrase.length) {
+                typingSpeed = 2400;
+                isDeleting = true;
+            } else if (isDeleting && letterIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typingSpeed = 450;
             }
-            
+
             setTimeout(typeLoop, typingSpeed);
         }
         setTimeout(typeLoop, 2000);
 
-        /* --- 6. DRAWER SLIDE-OVER --- */
+        /* --- 7. DRAWER SLIDE-OVER --- */
         function toggleDrawer(open) {
-            const overlay = document.getElementById('drawerOverlay');
-            if (open) overlay.classList.add('open');
-            else overlay.classList.remove('open');
+            document.getElementById('drawerOverlay').classList.toggle('open', open);
         }
 
-        /* --- 7. FETCH CLOUD DRIVE & INSTANT SEARCH --- */
+        /* --- 8. FETCH CLOUD DRIVE & INSTANT SEARCH --- */
         let feedDataCache = [];
         window.addEventListener('DOMContentLoaded', () => {
             updateLanguage(currentLang);
@@ -886,7 +1390,9 @@
         function fetchAllData() {
             if (!APPS_SCRIPT_URL.includes("http")) return;
             fetch(APPS_SCRIPT_URL, {
-                method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "fetchData" })
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "fetchData" })
             })
             .then(res => res.json()).then(data => {
                 if (data.status === "success") {
@@ -908,11 +1414,11 @@
             }
             container.innerHTML = items.map(item => {
                 const isPDF = item.type === 'application/pdf';
-                const mediaContent = isPDF 
+                const mediaContent = isPDF
                     ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`
-                    : `<img src="${item.url}" alt="Attachment" onerror="this.style.display='none'">`;
+                    : `<img src="${item.url}" alt="Attachment" loading="lazy" onerror="this.style.display='none'">`;
                 return `
-                <a href="${item.url}" target="_blank" class="feed-item filter-${item.category}">
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="feed-item filter-${item.category}">
                     <div class="feed-media">${mediaContent}</div>
                     <div>
                         <span class="feed-badge">${item.badge}</span>
@@ -922,7 +1428,6 @@
             }).join('');
         }
 
-        // Live Search Filter
         function filterSearch() {
             const query = document.getElementById('feedSearch').value.toLowerCase();
             const activeTab = document.querySelector('.filter-btn.active').dataset.cat || 'all';
@@ -935,21 +1440,17 @@
         }
 
         function filterCategory(cat, btn) {
-            document.querySelectorAll('.filter-btn').forEach(b => {
-                b.classList.remove('active'); b.dataset.cat = "";
-            });
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            btn.dataset.cat = cat;
             filterSearch();
         }
 
-        /* --- 8. MULTI-UPLOAD MODAL --- */
+        /* --- 9. MULTI-UPLOAD MODAL --- */
         function openUploadModal() { document.getElementById('uploadModal').classList.add('show'); toggleDescriptionField(); }
         function closeUploadModal() { document.getElementById('uploadModal').classList.remove('show'); }
         function toggleDescriptionField() {
             const cat = document.getElementById('uploadCategory').value;
-            const desc = document.getElementById('uploadDescription');
-            desc.style.display = (cat === 'profil') ? 'none' : 'block';
+            document.getElementById('uploadDescription').style.display = (cat === 'profil') ? 'none' : 'block';
         }
 
         function uploadContent() {
@@ -983,10 +1484,9 @@
             reader.readAsDataURL(file);
         }
 
-        /* --- 9. CONTACT FORM DENGAN HONEYPOT BOT TRAP --- */
+        /* --- 10. CONTACT FORM DENGAN HONEYPOT --- */
         function submitContactForm(e) {
             e.preventDefault();
-            // Cek bot trap: jika diisi oleh bot script, batalkan diam-diam
             if (document.getElementById('contactWebsiteTrap').value !== "") return;
 
             const btn = document.getElementById('btnContactSubmit');
@@ -1011,7 +1511,7 @@
             });
         }
 
-        // Mobile Nav Toggle Helper
+        // Mobile Nav Toggle
         const menuToggle = document.getElementById('menuToggle');
         const navLinks = document.getElementById('navLinks');
         menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
